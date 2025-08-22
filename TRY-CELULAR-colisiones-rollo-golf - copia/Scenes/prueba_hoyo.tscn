@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhkx6qtgoys05"]
+
+[ext_resource type="Texture2D" uid="uid://ctvfw445plym8" path="res://PruebaHOYO-GOLF-HD.png" id="1_01jxn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wa8qs"]
+radius = 9.0
+height = 40.0
+
+[node name="Prueba_HOYO" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(275, 123)
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("1_01jxn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_wa8qs")

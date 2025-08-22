@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://biyukmohvculh"]
+
+[ext_resource type="PackedScene" uid="uid://c01n20mabkw4a" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://cus3y4h3tep0k" path="res://Prueba2pelotaGolf32.png" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://b2lfjxguncdpd" path="res://Scripts/goal.gd" id="2_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://bhkx6qtgoys05" path="res://Scenes/prueba_hoyo.tscn" id="4_3dryh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qxrlw"]
+radius = 33.0151
+
+[node name="Game" type="Node2D"]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Collisions"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/StaticBody2D"]
+polygon = PackedVector2Array(0, 0, 1, 1026, 577, 1025, 577, -2, 6, 0, -11, -17, 597, -17, 599, 1049, -41, 1049, -15, -16)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions/StaticBody2D"]
+polygon = PackedVector2Array(-16, 233, 219, 223, 218, 366, -23, 365)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Collisions/StaticBody2D"]
+polygon = PackedVector2Array(487, 672, 660, 646, 666, 777, 430, 777)
+
+[node name="Polygon2D" type="Polygon2D" parent="Collisions"]
+polygon = PackedVector2Array(-71, 235, 219, 223, 217, 365, -80, 365)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Collisions"]
+position = Vector2(512, 412)
+polygon = PackedVector2Array(-24, 261, 219, 223, 217, 365, -80, 365)
+
+[node name="Player" parent="." instance=ExtResource("1_ebmjs")]
+position = Vector2(287, 625)
+
+[node name="Goal" type="Area2D" parent="."]
+modulate = Color(0.0672588, 4.81608e-06, 0.0676026, 1)
+position = Vector2(293, 97)
+script = ExtResource("2_wrm1d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("2_qxrlw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+visible = false
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_qxrlw")
+
+[node name="Prueba_HOYO" parent="." instance=ExtResource("4_3dryh")]
+position = Vector2(-253, -149)
+scale = Vector2(2, 2)
+
+[connection signal="body_entered" from="Player" to="Player" method="_on_body_entered"]
+[connection signal="body_entered" from="Goal" to="Goal" method="_on_body_entered"]
